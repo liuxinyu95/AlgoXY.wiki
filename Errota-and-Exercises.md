@@ -28,5 +28,20 @@ Here is the C-style, C++ code.
         return n + 1;
     }
 
-End.
+### Sng encoding
+No matter using a flag array, or put the number to its 'right' position, we want to know if a number does exist. Exit or not is a kind of binary information. we can encode it as the sign of the number. The idea is that, if number x exists in the sequence, we mark the x-th number as negative. After we did this marking for all numbers if they are not greater than n, we can scan the sequence from left, find the first positive number. And that position is the answer.
+
+Here is the C-style, C++ code
+    
+    int findMinFree(vector<int> nums) {
+        int i, n = nums.size();
+        vector<bool> flags(n + 2, false);
+        for (i = 0; i < n; ++i)
+            if (nums[i] <= n)
+                flags[nums[i]] = true;
+        for (i = 1; i <= n && flags[i]; ++i);
+        return i;
+    }
+
+End
 
