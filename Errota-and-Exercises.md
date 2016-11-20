@@ -2,7 +2,7 @@
 
 ## Min free number puzzle
 
-In the book, we only showed the divide and conqueror method to achieve the linear time O(n), and constant space O(1) solution. There do exists other ways to achieve such performance. Here are another two. 
+In the book, we only showed the divide and conqueror method to achieve the linear time O(n), and constant space O(1) solution. There are other ways to achieve such performance. Here are another two. 
 
 Before we diving into the detail, let's review the important fact we discussed in the book.
 
