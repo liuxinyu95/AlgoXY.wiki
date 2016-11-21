@@ -1,0 +1,1 @@
+[Preface](https://github.com/liuxinyu95/AlgoXY/wiki/Preface)
