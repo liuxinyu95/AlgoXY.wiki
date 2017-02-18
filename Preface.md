@@ -1,6 +1,6 @@
 # Min free number puzzle
 
-In the book, we only showed the divide and conqueror method to achieve the linear time O(n), and constant space O(1) solution. There are other ways to achieve such performance. Here are another two. 
+In the book, we only showed the divide and conqueror method to achieve the linear time O(n), and constant space O(1) solution. There are other ways to achieve such performance. Here are another two.
 
 Before we diving into the detail, let's review the important fact we discussed in the book.
 
@@ -30,7 +30,7 @@ Here is the C-style, C++ code.
 No matter using a flag array, or put the number to its 'right' position, we want to know if a number does exist. Exit or not is a kind of binary information. we can encode it as the sign of the number. The idea is that, if number x exists in the sequence, we mark the x-th number as negative. After we did this marking for all numbers if they are not greater than n, we can scan the sequence from left, find the first positive number. And that position is the answer.
 
 Here is the C-style, C++ code
-    
+
     int findMinFree2(vector<int> nums) {
         int i, k, n = nums.size();
         for (i = 0; i < n; ++i)
@@ -63,28 +63,49 @@ During the recursion, we need change 1 in the above discussion to the lower boun
 
 Below are the example code in Haskell and Python.
 
-    def solve(xs):
-        l = 0
-        u = len(xs)
+Haskell divide and conquer example code:
+
+    missDup xs = solve xs 1 (toInteger $ length xs) where
+      solve xs@(_:_:_) l u | k < m - l + 1 = (sl - sl', sr' - sr)
+                           | k > m - l + 1 = (sr - sr', sl' - sl)
+                           | sl == sl' = solve bs (m + 1) u
+                           | otherwise = solve as l m
+          where
+              m = (l + u) `div` 2
+              (as, bs) = partition (<=m) xs
+              k = toInteger $ length as
+              sl = (l + m) * (m - l + 1) `div` 2
+              sr = (m + 1 + u) * (u - m) `div` 2
+              (sl', sr') = (sum as, sum bs)
+
+For Python, if we don't want to generate new lists during partition, we can developed a in-place partition method. It's similar to the N. Lumoto's method in QuickSort.
+
+    def partition(xs, l, u, x):
+        left = l
+        for right in range(l, u):
+            if xs[right] < x:
+                (xs[left], xs[right]) = (xs[right], xs[left])
+                left = left + 1
+        return left
+
+    def solve_inplace(xs):
+        (l, u) = (0, len(xs))
         while l<u:
             m = (l+u)/2
-            left = [x for x in xs if x < m]
-            right = [x for x in xs if x >= m]
-            if len(left) < m - l:
-                lost = (m - 1 + l)*(m - l)/2 - sum(left)
-                dup  = sum(right) - (u - 1 + m)*(u - m)/2
-                return (lost, dup)
-            elif len(left) > m - l:
-                lost = (u - 1 + m)*(u - m)/2 - sum(right)
-                dup  = sum(left) - (m - 1 + l)*(m - l)/2
-                return (lost, dup)
+            m1 = partition(xs, l, u, m)
+            (nl, nr) = (m1 - l, u - m1);
+            (sl, sr) = (sum(xs[l:m1]), sum(xs[m1:u]))
+            sl1 = (l + m - 1)*(m - l)/2
+            sr1 = (m + u - 1)*(u - m)/2
+            if m1 < m:
+                return (sl1 - sl, sr - sr1)
+            elif m1 > m:
+                return (sr1 - sr, sl - sl1)
             else:
-                if sum(left) == (m - 1 + l)*(m - l)/2:
-                    l = m
-                    xs = right
+                if sl == sl1:
+                    l = m1
                 else:
-                    u = m
-                    xs = left
+                    u = m1
+
 
 End
-
