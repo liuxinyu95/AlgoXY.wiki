@@ -108,4 +108,6 @@ For Python, if we don't want to generate new lists during partition, we can deve
                     u = m1
 
 
+Here is the scala example: https://github.com/liuxinyu95/AlgoXY/blob/algoxy/others/problems/miss-dup/MissDup.scala
+
 End
