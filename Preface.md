@@ -111,6 +111,25 @@ For Python, if we don't want to generate new lists during partition, we can deve
 Here is the Scala example: https://github.com/liuxinyu95/AlgoXY/blob/algoxy/others/problems/miss-dup/MissDup.scala
 
 ## Pigeonhole Sort
-Since all the numbers range from 1 to n, we can use pigeonhole sort to re-arrange them.
+Since all the numbers range from 1 to n, we can use pigeonhole sort to re-arrange them. We scan the number from left to the right, for each position i, if the number x doesn't equal to i, we exchange it with the number at position x. Denote the number at position x as y, if x and y are same, we found the duplicated number, and the missed one is i. We repeat this until either x equals to i or find the duplicated one. Because every number is swapped one time to its right position, the time is bound to O(n).
+
+Here is the example python program:
+
+    def solve3(xs):
+        (miss, dup) = (-1, -1)
+        for i in range(len(xs)):
+            while xs[i] != i:
+                j = xs[i]
+                if xs[j] == xs[i]:
+                    dup = xs[j]
+                    miss = i
+                    break
+                else:
+                    j = xs[i]
+                    (xs[i], xs[j]) = (xs[j], xs[i])
+        return (miss, dup)
+
+## Sgn encoding
+
 
 End
