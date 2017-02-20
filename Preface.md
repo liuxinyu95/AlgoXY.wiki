@@ -111,6 +111,7 @@ For Python, if we don't want to generate new lists during partition, we can deve
 Here is the Scala example: https://github.com/liuxinyu95/AlgoXY/blob/algoxy/others/problems/miss-dup/MissDup.scala
 
 ## Pigeonhole Sort
+
 Since all the numbers range from 1 to n, we can use pigeonhole sort to re-arrange them. We scan the number from left to the right, for each position i, if the number x doesn't equal to i, we exchange it with the number at position x. Denote the number at position x as y, if x and y are same, we found the duplicated number, and the missed one is i. We repeat this until either x equals to i or find the duplicated one. Because every number is swapped one time to its right position, the time is bound to O(n).
 
 Here is the example Python program:
@@ -130,6 +131,7 @@ Here is the example Python program:
         return (miss, dup)
 
 ## Sgn encoding
+
 Suppose we have a flag array of length n, for each number x, we mark the x-th element in the flag array. When we meet the duplicated number, we'll find that flag has been marked before. Denote the duplicated number as d, We know the result of s = 1 + 2 + ... + n = n * (n + 1) / 2; and sum of all numbers in the list as s'. We can calculate the missing number as m = d + s - s'. However, this solution need an extra space of length n. since the existence of a number is a binary information (yes or not), we can encode it as the sign of the number and reuse the given list as the flag array. For each number x, we make the |x|-th element in the list as negative, where |x| is the absolute value of x. When we meet the element is already negative, we find the duplicated one, and we can next calculate the missing number out.
 
 Below is the example Python program based on this idea:
@@ -146,6 +148,44 @@ Below is the example Python program based on this idea:
                 break
             xs[j] = - abs(xs[j])
         return (miss, dup)
+
+## Equations
+
+There is another similar puzzle, but it's quite easy. Given a list of numbers from 1 to n, remove an element, and shuffle the list, develop a method to find the missing element. We can sum all the elements in the list, then substract it from n * (n + 1) / 2 to get the answer. This is can be expressed as the equation
+
+** m = s - s' **
+
+Where m is the missing number, s is the sum of 1 to n, and s' is the sum of the elements in the list.
+However, for this problem, there is a duplicated element and a missing one. we can't solve two unknow numbers with only one equation:
+
+** sum(x[i] - i) = d - m   (1)**
+
+Where the right side is the sum of all difference between the i-th number and i.
+Can we build a second equation? The idea is to square every number. If we sum all the difference between the square of i-th number and i^2, we can get the below result:
+
+** sum(x[i]^2 - i^2) = d^2 - m^2 = (d + m) * (d - m)     (2)**
+
+Since d - m isn't zero, we can divide (2) by (1), to get another equation:
+
+** sum(x[i]^2 - i^2) / sum(x[i] - i) = d + m    (3)**
+
+Compare (1), and (3), we have two equations and two unknown number, it's easy to get the result:
+
+** m = (sum(x[i]^2 - i^2) / sum(x[i] - i) - sum(x[i] - i)) / 2 **
+** d = (sum(x[i]^2 - i^2) / sum(x[i] - i) + sum(x[i] - i)) / 2 **
+
+Below is the example code in Python and Haskell
+
+Python:
+
+    def solve2(xs):
+        ys = zip(xs, range(len(xs)))
+        a = sum(map(lambda (a, b): a-b, ys))
+        b = sum(map(lambda (a, b): a*a - b*b, ys))
+        return ((b/a - a)/2, (a + b/a)/2)
+
+Haskell:
+
 
 
 End
