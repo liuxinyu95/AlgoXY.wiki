@@ -113,7 +113,7 @@ Here is the Scala example: https://github.com/liuxinyu95/AlgoXY/blob/algoxy/othe
 ## Pigeonhole Sort
 Since all the numbers range from 1 to n, we can use pigeonhole sort to re-arrange them. We scan the number from left to the right, for each position i, if the number x doesn't equal to i, we exchange it with the number at position x. Denote the number at position x as y, if x and y are same, we found the duplicated number, and the missed one is i. We repeat this until either x equals to i or find the duplicated one. Because every number is swapped one time to its right position, the time is bound to O(n).
 
-Here is the example python program:
+Here is the example Python program:
 
     def solve3(xs):
         (miss, dup) = (-1, -1)
@@ -130,6 +130,22 @@ Here is the example python program:
         return (miss, dup)
 
 ## Sgn encoding
+Suppose we have a flag array of length n, for each number x, we mark the x-th element in the flag array. When we meet the duplicated number, we'll find that flag has been marked before. Denote the duplicated number as d, We know the result of s = 1 + 2 + ... + n = n * (n + 1) / 2; and sum of all numbers in the list as s'. We can calculate the missing number as m = d + s - s'. However, this solution need an extra space of length n. since the existence of a number is a binary information (yes or not), we can encode it as the sign of the number and reuse the given list as the flag array. For each number x, we make the |x|-th element in the list as negative, where |x| is the absolute value of x. When we meet the element is already negative, we find the duplicated one, and we can next calculate the missing number out.
+
+Below is the example Python program based on this idea:
+
+    def solve4(xs):
+        miss, dup = -1, -1
+        n = len(xs)
+        s = sum(xs)
+        for i in range(n):
+            j = abs(xs[i]) - 1
+            if xs[j] < 0:
+                dup = j
+                miss = dup + n * (n + 1) / 2 - s
+                break
+            xs[j] = - abs(xs[j])
+        return (miss, dup)
 
 
 End
