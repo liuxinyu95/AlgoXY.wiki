@@ -55,9 +55,9 @@ We can divide the list with the middle number m = floor((1 + n) / 2). Move all t
 
 If the length of left < m, we immediately know that the missing number is on the left. denote s = 1 + 2 + ... + m = m(m + 1)/2, then x = s - sum(left). At the same time, we know that, the duplicated numbers are on the right. Denote s' = (m + 1) + (m + 2) + ... + n = (n + m + 1)(n - m)/2, then y = sum(right) - s';
 
-If the length of left > m, we immediately know that the duplicated number is on the left. Use the similiar method, we have the missign number x = s' - sum(right), and the duplicated number y = sum(left) - s
+If the length of left > m, we immediately know that the duplicated number is on the left. Use the similar method, we have the missing number x = s' - sum(right), and the duplicated number y = sum(left) - s
 
-Otherwise, it means the length of left is equal to m. We know that there are m numbers not greater than m, but we don't know if they are some permutation of 1, 2, ..., m. We can further compare between sum(left) and s. if they are equal, we know the left side is OK, we can drop the whole left side, and recursively find x, y on the right; Otherwise, we drop the right and recursivey find the answer on the left.
+Otherwise, it means the length of left is equal to m. We know that there are m numbers not greater than m, but we don't know if they are some permutation of 1, 2, ..., m. We can further compare between sum(left) and s. if they are equal, we know the left side is OK, we can drop the whole left side, and recursively find x, y on the right; Otherwise, we drop the right and recursively find the answer on the left.
 
 During the recursion, we need change 1 in the above discussion to the lower bound of the list. Because each time we halve the list, so the total time, according to the Master Theory, is O(n). Alternatively, we can deduce the time as O(n + n/2 + n/4 + ...) = O(2n) = O(n).
 
@@ -78,7 +78,7 @@ Haskell divide and conquer example code:
               sr = (m + 1 + u) * (u - m) `div` 2
               (sl', sr') = (sum as, sum bs)
 
-For Python, if we don't want to generate new lists during partition, we can developed a in-place partition method. It's similar to the N. Lumoto's method in QuickSort.
+For Python, if we don't want to generate new lists during partition, we can developed a in-place partition method. It's similar to the N. Lomuto's method in QuickSort.
 
     def partition(xs, l, u, x):
         left = l
@@ -108,6 +108,9 @@ For Python, if we don't want to generate new lists during partition, we can deve
                     u = m1
 
 
-Here is the scala example: https://github.com/liuxinyu95/AlgoXY/blob/algoxy/others/problems/miss-dup/MissDup.scala
+Here is the Scala example: https://github.com/liuxinyu95/AlgoXY/blob/algoxy/others/problems/miss-dup/MissDup.scala
+
+## Pigeonhole Sort
+Since all the numbers range from 1 to n, we can use pigeonhole sort to re-arrange them.
 
 End
