@@ -187,6 +187,10 @@ Python:
 
 Haskell:
 
+    missDup' xs = ((b `div` a - a) `div` 2, (b `div` a + a) `div` 2) where
+      ys = zip xs [1..]
+      a = sum [x - y | (x, y) <- ys]
+      b = sum [x^2 - y^2 | (x, y) <- ys]
 
 
 End
