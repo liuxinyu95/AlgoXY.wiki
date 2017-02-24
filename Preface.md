@@ -158,16 +158,16 @@ There is another similar puzzle, but it's quite easy. Given a list of numbers fr
 Where m is the missing number, s is the sum of 1 to n, and s' is the sum of the elements in the list.
 However, for this problem, there is a duplicated element and a missing one. we can't solve two unknow numbers with only one equation:
 
-**sum(x[i] - i) = d - m**    (1)
+**sum(x[i] - i) = d - m**    ----(1)
 
 Where the right side is the sum of all difference between the i-th number and i.
 Can we build a second equation? The idea is to square every number. If we sum all the difference between the square of i-th number and i^2, we can get the below result:
 
-**sum(x[i]^2 - i^2) = d^2 - m^2 = (d + m) * (d - m)     (2)**
+**sum(x[i]^2 - i^2) = d^2 - m^2 = (d + m) * (d - m)**     ----(2)
 
 Since d - m isn't zero, we can divide (2) by (1), to get another equation:
 
-**sum(x[i]^2 - i^2) / sum(x[i] - i) = d + m    (3)**
+**sum(x[i]^2 - i^2) / sum(x[i] - i) = d + m**    ----(3)
 
 Compare (1), and (3), we have two equations and two unknown number, it's easy to get the result:
 
