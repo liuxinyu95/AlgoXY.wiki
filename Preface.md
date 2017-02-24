@@ -172,6 +172,7 @@ Since d - m isn't zero, we can divide (2) by (1), to get another equation:
 Compare (1), and (3), we have two equations and two unknown number, it's easy to get the result:
 
 **m = (sum(x[i]^2 - i^2) / sum(x[i] - i) - sum(x[i] - i)) / 2**
+
 **d = (sum(x[i]^2 - i^2) / sum(x[i] - i) + sum(x[i] - i)) / 2**
 
 Below is the example code in Python and Haskell
