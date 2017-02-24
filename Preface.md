@@ -153,7 +153,7 @@ Below is the example Python program based on this idea:
 
 There is another similar puzzle, but it's quite easy. Given a list of numbers from 1 to n, remove an element, and shuffle the list, develop a method to find the missing element. We can sum all the elements in the list, then substract it from n * (n + 1) / 2 to get the answer. This is can be expressed as the equation
 
-** m = s - s' **
+**m = s - s'**
 
 Where m is the missing number, s is the sum of 1 to n, and s' is the sum of the elements in the list.
 However, for this problem, there is a duplicated element and a missing one. we can't solve two unknow numbers with only one equation:
