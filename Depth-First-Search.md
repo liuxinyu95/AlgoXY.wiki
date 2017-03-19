@@ -1,6 +1,6 @@
 # Enumerate _k_-Combination
 
-** Given a list of _n_ elements, how to enumerate all combinations of _k_ elements. **
+**Given a list of _n_ elements, how to enumerate all combinations of _k_ elements.**
 
 Different from the permutation, we don't care the order of the elements. Denote the list as {_x_1, _x_2, ..., _xn_}. Start from the first element _x_1, we can either pick it or not to form the result.
 
