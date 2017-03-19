@@ -11,11 +11,12 @@ Put the above 2 cases together, we can generate all the combinations with and wi
 
 * Enumerate combinations of 0 elements always yields empty result;
 * If _r_ > _n_, enumerate combination of _r_ elements yields empty result;
-* if _r_ = 1, the result is _n_ combinations. They are {_x1_}, {_x2_}, ..., {_xn_}.
+* if _r_ = 1, the result is _n_ combinations. They are {{_x1_}, {_x2_}, ..., {_xn_}}.
 
 Summarize all these together, we can develop a solution as below example Haskell code.
 
     comb _  0 = []
     comb xs 1 = [[x] | x <- xs]
     comb xs r | length xs < r = []
-              | otherwise = let (x:xs') = xs in [x:ys | ys <- comb xs' (r-1)] ++ comb xs' r
+              | otherwise = let (x:xs') = xs in 
+                    [x:ys | ys <- comb xs' (r-1)] ++ comb xs' r
