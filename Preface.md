@@ -15,16 +15,18 @@ Next we scan the array 2nd round, if at any position i, the number isn't i, we f
 
 Here is the C-style, C++ code.
 
-    int findMinFree1(vector<int> nums) {
-        int i, n = nums.size();
-        for (i = 0; i < n; ++i)
-            while (nums[i] <= n && nums[i] != i + 1)
-                swap(nums[i], nums[nums[i] - 1]);
-        for (i = 0; i < n; ++i)
-            if (i + 1 != nums[i])
-                return i + 1;
-        return n + 1;
-    }
+```C++
+int findMinFree1(vector<int> nums) {
+    int i, n = nums.size();
+    for (i = 0; i < n; ++i)
+        while (nums[i] <= n && nums[i] != i + 1)
+            swap(nums[i], nums[nums[i] - 1]);
+    for (i = 0; i < n; ++i)
+        if (i + 1 != nums[i])
+            return i + 1;
+    return n + 1;
+}
+```
 
 ## Sng encoding
 No matter using a flag array, or put the number to its 'right' position, we want to know if a number does exist. Exit or not is a kind of binary information. we can encode it as the sign of the number. The idea is that, if number x exists in the sequence, we mark the x-th number as negative. After we did this marking for all numbers if they are not greater than n, we can scan the sequence from left, find the first positive number. And that position is the answer.
