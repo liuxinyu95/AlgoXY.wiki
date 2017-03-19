@@ -18,5 +18,46 @@ Summarize all these together, we can develop a solution as below example Haskell
     comb _  0 = []
     comb xs 1 = [[x] | x <- xs]
     comb xs r | length xs < r = []
-              | otherwise = let (x:xs') = xs in 
+              | otherwise = let (x:xs') = xs in
                     [x:ys | ys <- comb xs' (r-1)] ++ comb xs' r
+
+If we want to eliminate the recursion to develop a purely imperative solution, we can use the *depth-first search* approach. We maintain a stack of states. Each state contains a list of selected elements so far like _xs = {xp, xq, ..., xm}_ , and a number _i_ which records how many elements we've examined. Every time, we pop a state from the stack. If the length of _xs_ is _r_ (_|xs| = r_), it means we find a solution, we record it and continue; Otherwsie, unless the length of _xs_ is less than _r_, and _i_ indicates that there are still elements we haven't examined, we have two options:
+
+* We can either select the next element to _i_, to form a new candidate _xs' = {xp, xq, ..., xm, xj}, where _j = i+1_; then push _xs'_ and _j_ as a new state to the stack;
+* Or skip the next element, and go on searching. For this, we keep _xs_ unchanged, and increase _i_ to _i+1_ as the new state, and push them back to the stack.
+
+When the stack is empty, we've examined all the possible candidates. At this time, we can return the recorded combinations as the final result.
+
+Below Java example code illustrates this solution.
+
+    static class Tuple {
+        List<Integer> xs;
+        int i;
+
+        Tuple(List<Integer> xs, int i) {
+            this.xs = xs;
+            this.i = i;
+        }
+    }
+
+    public static <T> List<List<T>> comb(final List<T> xs, final int r) {
+        List<List<T>> res = new ArrayList<>();
+        if (xs.size() < r || r <= 0) { return res; }
+        Stack<Tuple> stack = new Stack<>();
+        stack.push(new Tuple(Collections.emptyList(), 0));
+        while(!stack.empty()) {
+            Tuple t = stack.pop();
+            if (t.xs.size() == r) {
+                res.add(t.xs.stream().map(i -> xs.get(i)).collect(Collectors.toList()));
+            } else if (t.xs.size() < r && t.i < xs.size()) {
+                List<Integer> ys = new ArrayList<>(t.xs);
+                ys.add(t.i++);
+                stack.push(new Tuple(ys, t.i));
+                stack.push(new Tuple(new ArrayList<>(t.xs), t.i));
+            }
+        }
+        Collections.reverse(res);
+        return res;
+    }
+
+End.
