@@ -15,11 +15,12 @@ Put the above 2 cases together, we can generate all the combinations with and wi
 
 Summarize all these together, we can develop a solution as below example Haskell code.
 
-    comb _  0 = []
-    comb xs 1 = [[x] | x <- xs]
-    comb xs r | length xs < r = []
-              | otherwise = let (x:xs') = xs in
-                    [x:ys | ys <- comb xs' (r-1)] ++ comb xs' r
+```Haskell
+comb _  0 = []
+comb xs 1 = [[x] | x <- xs]
+comb xs r | length xs < r = []
+          | otherwise = let (x:xs') = xs in [x:ys | ys <- comb xs' (r-1)] ++ comb xs' r
+```
 
 If we want to eliminate the recursion to develop a purely imperative solution, we can use the *depth-first search* approach. We maintain a stack of states. Each state contains a list of selected elements so far like _xs = {xp, xq, ..., xm}_ , and a number _i_ which records how many elements we've examined. Every time, we pop a state from the stack. If the length of _xs_ is _r_ (_|xs| = r_), it means we find a solution, we record it and continue; Otherwsie, unless the length of _xs_ is less than _r_, and _i_ indicates that there are still elements we haven't examined, we have two options:
 
@@ -30,6 +31,7 @@ When the stack is empty, we've examined all the possible candidates. At this tim
 
 Below Java example code illustrates this solution.
 
+```Java
     static class Tuple {
         List<Integer> xs;
         int i;
@@ -59,5 +61,6 @@ Below Java example code illustrates this solution.
         Collections.reverse(res);
         return res;
     }
+```
 
 End.
