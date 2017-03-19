@@ -31,16 +31,18 @@ No matter using a flag array, or put the number to its 'right' position, we want
 
 Here is the C-style, C++ code
 
-    int findMinFree2(vector<int> nums) {
-        int i, k, n = nums.size();
-        for (i = 0; i < n; ++i)
-            if ((k = abs(nums[i])) <= n)
-                nums[k - 1] = - abs(nums[k - 1]);
-        for (i = 0; i < n; ++i)
-            if (nums[i] > 0)
-                return i + 1;
-        return n + 1;
-    }
+```C++
+int findMinFree2(vector<int> nums) {
+    int i, k, n = nums.size();
+    for (i = 0; i < n; ++i)
+        if ((k = abs(nums[i])) <= n)
+            nums[k - 1] = - abs(nums[k - 1]);
+    for (i = 0; i < n; ++i)
+        if (nums[i] > 0)
+            return i + 1;
+    return n + 1;
+}
+```
 
 # Missing and Duplicated puzzle
 
@@ -65,48 +67,51 @@ Below are the example code in Haskell and Python.
 
 Haskell divide and conquer example code:
 
-    missDup xs = solve xs 1 (toInteger $ length xs) where
-      solve xs@(_:_:_) l u | k < m - l + 1 = (sl - sl', sr' - sr)
-                           | k > m - l + 1 = (sr - sr', sl' - sl)
-                           | sl == sl' = solve bs (m + 1) u
-                           | otherwise = solve as l m
-          where
-              m = (l + u) `div` 2
-              (as, bs) = partition (<=m) xs
-              k = toInteger $ length as
-              sl = (l + m) * (m - l + 1) `div` 2
-              sr = (m + 1 + u) * (u - m) `div` 2
-              (sl', sr') = (sum as, sum bs)
+```Haskell
+missDup xs = solve xs 1 (toInteger $ length xs) where
+  solve xs@(_:_:_) l u | k < m - l + 1 = (sl - sl', sr' - sr)
+                       | k > m - l + 1 = (sr - sr', sl' - sl)
+                       | sl == sl' = solve bs (m + 1) u
+                       | otherwise = solve as l m
+      where
+          m = (l + u) `div` 2
+          (as, bs) = partition (<=m) xs
+          k = toInteger $ length as
+          sl = (l + m) * (m - l + 1) `div` 2
+          sr = (m + 1 + u) * (u - m) `div` 2
+          (sl', sr') = (sum as, sum bs)
+```
 
 For Python, if we don't want to generate new lists during partition, we can developed a in-place partition method. It's similar to the N. Lomuto's method in QuickSort.
 
-    def partition(xs, l, u, x):
-        left = l
-        for right in range(l, u):
-            if xs[right] < x:
-                (xs[left], xs[right]) = (xs[right], xs[left])
-                left = left + 1
-        return left
+```Python
+def partition(xs, l, u, x):
+    left = l
+    for right in range(l, u):
+        if xs[right] < x:
+            (xs[left], xs[right]) = (xs[right], xs[left])
+            left = left + 1
+    return left
 
-    def solve_inplace(xs):
-        (l, u) = (0, len(xs))
-        while l<u:
-            m = (l+u)/2
-            m1 = partition(xs, l, u, m)
-            (nl, nr) = (m1 - l, u - m1);
-            (sl, sr) = (sum(xs[l:m1]), sum(xs[m1:u]))
-            sl1 = (l + m - 1)*(m - l)/2
-            sr1 = (m + u - 1)*(u - m)/2
-            if m1 < m:
-                return (sl1 - sl, sr - sr1)
-            elif m1 > m:
-                return (sr1 - sr, sl - sl1)
+def solve_inplace(xs):
+    (l, u) = (0, len(xs))
+    while l<u:
+        m = (l+u)/2
+        m1 = partition(xs, l, u, m)
+        (nl, nr) = (m1 - l, u - m1);
+        (sl, sr) = (sum(xs[l:m1]), sum(xs[m1:u]))
+        sl1 = (l + m - 1)*(m - l)/2
+        sr1 = (m + u - 1)*(u - m)/2
+        if m1 < m:
+            return (sl1 - sl, sr - sr1)
+        elif m1 > m:
+            return (sr1 - sr, sl - sl1)
+        else:
+            if sl == sl1:
+                l = m1
             else:
-                if sl == sl1:
-                    l = m1
-                else:
-                    u = m1
-
+                u = m1
+```
 
 Here is the Scala example: https://github.com/liuxinyu95/AlgoXY/blob/algoxy/others/problems/miss-dup/MissDup.scala
 
@@ -116,19 +121,21 @@ Since all the numbers range from 1 to n, we can use pigeonhole sort to re-arrang
 
 Here is the example Python program:
 
-    def solve3(xs):
-        (miss, dup) = (-1, -1)
-        for i in range(len(xs)):
-            while xs[i] != i:
+```Python
+def solve3(xs):
+    (miss, dup) = (-1, -1)
+    for i in range(len(xs)):
+        while xs[i] != i:
+            j = xs[i]
+            if xs[j] == xs[i]:
+                dup = xs[j]
+                miss = i
+                break
+            else:
                 j = xs[i]
-                if xs[j] == xs[i]:
-                    dup = xs[j]
-                    miss = i
-                    break
-                else:
-                    j = xs[i]
-                    (xs[i], xs[j]) = (xs[j], xs[i])
-        return (miss, dup)
+                (xs[i], xs[j]) = (xs[j], xs[i])
+    return (miss, dup)
+```
 
 ## Sgn encoding
 
@@ -136,18 +143,20 @@ Suppose we have a flag array of length n, for each number x, we mark the x-th el
 
 Below is the example Python program based on this idea:
 
-    def solve4(xs):
-        miss, dup = -1, -1
-        n = len(xs)
-        s = sum(xs)
-        for i in range(n):
-            j = abs(xs[i]) - 1
-            if xs[j] < 0:
-                dup = j
-                miss = dup + n * (n + 1) / 2 - s
-                break
-            xs[j] = - abs(xs[j])
-        return (miss, dup)
+```Python
+def solve4(xs):
+    miss, dup = -1, -1
+    n = len(xs)
+    s = sum(xs)
+    for i in range(n):
+        j = abs(xs[i]) - 1
+        if xs[j] < 0:
+            dup = j
+            miss = dup + n * (n + 1) / 2 - s
+            break
+        xs[j] = - abs(xs[j])
+    return (miss, dup)
+```
 
 ## Equations
 
@@ -179,18 +188,21 @@ Below is the example code in Python and Haskell
 
 Python:
 
-    def solve2(xs):
-        ys = zip(xs, range(len(xs)))
-        a = sum(map(lambda (a, b): a-b, ys))
-        b = sum(map(lambda (a, b): a*a - b*b, ys))
-        return ((b/a - a)/2, (a + b/a)/2)
+```Python
+def solve2(xs):
+    ys = zip(xs, range(len(xs)))
+    a = sum(map(lambda (a, b): a-b, ys))
+    b = sum(map(lambda (a, b): a*a - b*b, ys))
+    return ((b/a - a)/2, (a + b/a)/2)
+```
 
 Haskell:
 
-    missDup' xs = ((b `div` a - a) `div` 2, (b `div` a + a) `div` 2) where
-      ys = zip xs [1..]
-      a = sum [x - y | (x, y) <- ys]
-      b = sum [x^2 - y^2 | (x, y) <- ys]
-
+```Haskell
+missDup' xs = ((b `div` a - a) `div` 2, (b `div` a + a) `div` 2) where
+  ys = zip xs [1..]
+  a = sum [x - y | (x, y) <- ys]
+  b = sum [x^2 - y^2 | (x, y) <- ys]
+```
 
 End
