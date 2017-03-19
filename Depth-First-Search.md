@@ -32,35 +32,35 @@ When the stack is empty, we've examined all the possible candidates. At this tim
 Below Java example code illustrates this solution.
 
 ```Java
-    static class Tuple {
-        List<Integer> xs;
-        int i;
+static class Tuple {
+    List<Integer> xs;
+    int i;
 
-        Tuple(List<Integer> xs, int i) {
-            this.xs = xs;
-            this.i = i;
+    Tuple(List<Integer> xs, int i) {
+        this.xs = xs;
+        this.i = i;
+    }
+}
+
+public static <T> List<List<T>> comb(final List<T> xs, final int r) {
+    List<List<T>> res = new ArrayList<>();
+    if (xs.size() < r || r <= 0) { return res; }
+    Stack<Tuple> stack = new Stack<>();
+    stack.push(new Tuple(Collections.emptyList(), 0));
+    while(!stack.empty()) {
+        Tuple t = stack.pop();
+        if (t.xs.size() == r) {
+            res.add(t.xs.stream().map(i -> xs.get(i)).collect(Collectors.toList()));
+        } else if (t.xs.size() < r && t.i < xs.size()) {
+            List<Integer> ys = new ArrayList<>(t.xs);
+            ys.add(t.i++);
+            stack.push(new Tuple(ys, t.i));
+            stack.push(new Tuple(new ArrayList<>(t.xs), t.i));
         }
     }
-
-    public static <T> List<List<T>> comb(final List<T> xs, final int r) {
-        List<List<T>> res = new ArrayList<>();
-        if (xs.size() < r || r <= 0) { return res; }
-        Stack<Tuple> stack = new Stack<>();
-        stack.push(new Tuple(Collections.emptyList(), 0));
-        while(!stack.empty()) {
-            Tuple t = stack.pop();
-            if (t.xs.size() == r) {
-                res.add(t.xs.stream().map(i -> xs.get(i)).collect(Collectors.toList()));
-            } else if (t.xs.size() < r && t.i < xs.size()) {
-                List<Integer> ys = new ArrayList<>(t.xs);
-                ys.add(t.i++);
-                stack.push(new Tuple(ys, t.i));
-                stack.push(new Tuple(new ArrayList<>(t.xs), t.i));
-            }
-        }
-        Collections.reverse(res);
-        return res;
-    }
+    Collections.reverse(res);
+    return res;
+}
 ```
 
 End.
