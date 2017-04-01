@@ -63,4 +63,24 @@ public static <T> List<List<T>> comb(final List<T> xs, final int r) {
 }
 ```
 
+With recursion, there is another approach. When picking the elements from _xs_ to form a combination _ys_, we start from the empty _ys_. There are _n_ options to choose the first element, from _x1_, _x2_, to _xn_. For each option _xj_, we record the selection _j_, then current combination candiate _ys = xj_, then go on choosing the second elements. This time, we have _n - j_ options, from the _j+1_ th to the _n_ th. (We need skip the first _j_ elements as they were processed.) Everytime when the length of the candidate _ys_ is _r_, we find a solution. We can record it in an accumulator. After examine all the possible solution, we can return the accumulator as the final result.
+
+Below Python example program shows this solution:
+```Python
+def comb(xs, r):
+    n = len(xs)
+    acc = []
+    def dfs(i, ys):
+        if len(ys) == r:
+            acc.append(ys)
+        else:
+            for j in range(i, n):
+                dfs(j + 1, ys + [xs[j]])
+    dfs(0, [])
+    return acc
+```
+
+The relative Java example can be found here:
+https://github.com/liuxinyu95/AlgoXY/blob/algoxy/others/appendix/list/src/Comb.java#L38
+
 End.
