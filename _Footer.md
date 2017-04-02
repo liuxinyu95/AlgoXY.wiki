@@ -1,0 +1,1 @@
+[Errata and Exercise](https://github.com/liuxinyu95/AlgoXY/wiki/Errata-and-Exercise)
